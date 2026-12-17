@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Do'konim — Shaxsiy buyumlar savdosi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        uzum: {
+                            DEFAULT: '#7000FF',
+                            hover: '#5E00D6',
+                            light: '#F2E6FF',
+                            yellow: '#FFFF00',
+                            yellowBadge: '#FFF000',
+                            grayBg: '#F4F5F5',
+                            text: '#1F2026',
+                            subtext: '#8B8E99'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1F2026;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7000FF;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white">
+
+    <!-- Top Personal Seller Info Bar -->
+    <div class="bg-uzum-grayBg text-xs text-uzum-text py-2 border-b border-gray-200/70">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 font-medium text-uzum-text">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Shaxsiy vitrina • To'g'ridan-to'g'ri egasidan xarid
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a id="topPhoneLink" href="tel:+998901234567" class="hover:text-uzum font-semibold flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-uzum" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span id="topPhoneText">+998 90 123 45 67</span>
+                </a>
+                <a id="topTgLink" href="https://t.me/username" target="_blank" class="text-uzum font-semibold hover:underline flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    <span>Telegram</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Store Brand Title -->
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-uzum flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-uzum/20 group-hover:scale-105 transition-transform">
+                        <span id="storeLogoLetter">M</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="headerStoreName" class="text-lg sm:text-xl font-extrabold tracking-tight text-uzum-text leading-tight">Mening Do'konim</span>
+                        <span id="headerStoreSubtitle" class="text-[11px] text-uzum-subtext font-medium">Shaxsiy buyumlar savdosi</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop & Mobile) -->
+                <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-md relative">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="Buyum nomi bo'yicha izlash..." 
+                        class="w-full pl-4 pr-10 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none transition-all placeholder:text-uzum-subtext"
+                    >
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+                    <!-- Direct Telegram Contact Button -->
+                    <a id="headerTgBtn" href="https://t.me/username" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        <span>Bog'lanish</span>
+                    </a>
+
+                    <!-- Seller Mode Toggle Button -->
+                    <button id="sellerModeBtn" onclick="toggleSellerMode()" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-gray-200 hover:border-uzum text-uzum-text transition-all">
+                        <svg class="w-4 h-4 text-uzum" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Sotuvchi rejimi</span>
+                        <span id="ordersBadge" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Primary "+ Yangi narsa qo'shish" Button -->
+                    <button onclick="openItemModal()" class="inline-flex items-center gap-1.5 bg-uzum hover:bg-uzum-hover text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm shadow-uzum/25 transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        <span class="hidden sm:inline">Yangi narsa qo'shish</span>
+                        <span class="sm:hidden">Qo'shish</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 mt-3 border-t border-gray-100" id="categoryNav">
+                <button onclick="selectCategory('Barchasi')" data-cat="Barchasi" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-uzum text-white">
+                    Barchasi
+                </button>
+                <button onclick="selectCategory('Elektronika')" data-cat="Elektronika" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-uzum-text hover:bg-uzum-grayBg">
+                    📱 Elektronika
+                </button>
+                <button onclick="selectCategory('Kiyim-kechak')" data-cat="Kiyim-kechak" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-uzum-text hover:bg-uzum-grayBg">
+                    👕 Kiyim-kechak
+                </button>
+                <button onclick="selectCategory('Uy-ro\'zg\'or')" data-cat="Uy-ro'zg'or" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-uzum-text hover:bg-uzum-grayBg">
+                    🏠 Uy-ro'zg'or
+                </button>
+                <button onclick="selectCategory('Kitoblar')" data-cat="Kitoblar" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-uzum-text hover:bg-uzum-grayBg">
+                    📚 Kitoblar
+                </button>
+                <button onclick="selectCategory('Boshqa')" data-cat="Boshqa" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-uzum-text hover:bg-uzum-grayBg">
+                    📦 Boshqa
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ======================================================= -->
+        <!-- SELLER DASHBOARD PANEL (Visible when Seller Mode is ON) -->
+        <!-- ======================================================= -->
+        <section id="sellerDashboard" class="hidden mb-7 bg-uzum-grayBg border border-gray-200 rounded-3xl p-5 sm:p-6 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-200">
+                <div>
+                    <span class="inline-block bg-uzum text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md mb-1">SOTUVCHI PANELI FAOL</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-uzum-text">Shaxsiy do'konni boshqarish</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="switchSellerTab('items')" id="sTabItems" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-uzum text-white transition-colors">
+                        Buyumlar boshqaruvi
+                    </button>
+                    <button onclick="switchSellerTab('orders')" id="sTabOrders" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-uzum-text hover:bg-gray-100 border border-gray-200 transition-colors flex items-center gap-1.5">
+                        <span>Buyurtmalar</span>
+                        <span id="sTabOrdersCount" class="bg-uzum-light text-uzum px-1.5 py-0.2 rounded-md">0</span>
+                    </button>
+                    <button onclick="switchSellerTab('settings')" id="sTabSettings" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-uzum-text hover:bg-gray-100 border border-gray-200 transition-colors">
+                        Do'kon sozlamalari
+                    </button>
+                    <button onclick="toggleSellerMode()" class="px-3 py-2 rounded-xl text-xs font-semibold text-gray-500 hover:text-uzum-text">
+                        Yopish ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-tab 1: Items Quick Management & JSON Backup -->
+            <div id="sellerSubItems" class="pt-4 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-uzum-text">
+                    Pastdagi har bir buyum kartochkasida <b>Tahrirlash</b>, <b>Sotildi deb belgilash</b> va <b>O'chirish</b> tugmalari ochildi.
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportDataJSON()" class="bg-white hover:bg-gray-50 border border-gray-300 text-uzum-text text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                        <span>⬇️ Ma'lumotlarni saqlash (JSON eksport)</span>
+                    </button>
+                    <label class="bg-white hover:bg-gray-50 border border-gray-300 text-uzum-text text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5">
+                        <span>⬆️ Yuklash (Import)</span>
+                        <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                    </label>
+                    <button onclick="clearAllItems()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors">
+                        Barchasini tozalash
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-tab 2: Incoming Buyer Orders -->
+            <div id="sellerSubOrders" class="hidden pt-4">
+                <div id="ordersListContainer" class="space-y-3">
+                    <!-- Orders rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Sub-tab 3: Store Contact & Brand Settings -->
+            <div id="sellerSubSettings" class="hidden pt-4">
+                <form onsubmit="saveStoreSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Do'kon nomi</label>
+                        <input type="text" id="setStoreName" required class="w-full px-3.5 py-2 bg-white border border-gray-200 focus:border-uzum rounded-xl text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Qisqa izoh (subtitle)</label>
+                        <input type="text" id="setStoreSubtitle" class="w-full px-3.5 py-2 bg-white border border-gray-200 focus:border-uzum rounded-xl text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Telefon raqamingiz</label>
+                        <input type="tel" id="setStorePhone" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2 bg-white border border-gray-200 focus:border-uzum rounded-xl text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Telegram username (@ siz)</label>
+                        <input type="text" id="setStoreTelegram" required placeholder="username" class="w-full px-3.5 py-2 bg-white border border-gray-200 focus:border-uzum rounded-xl text-sm outline-none">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-1">
+                        <button type="submit" class="bg-uzum hover:bg-uzum-hover text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition-colors">
+                            Sozlamalarni saqlash
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Clean Personal Storefront Hero Card -->
+        <section class="mb-7 rounded-2xl bg-gradient-to-r from-[#7000FF] to-[#8E33FF] text-white p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md shadow-uzum/15">
+            <div class="space-y-1.5 max-w-xl">
+                <div class="inline-flex items-center gap-2 bg-uzum-yellow text-uzum-text text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                    SHAXSIY BUYUMLAR VITRINASI
+                </div>
+                <h1 id="heroTitle" class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight">
+                    O'zimning sifatli buyumlarimni arzon narxda sotaman
+                </h1>
+                <p class="text-white/85 text-xs sm:text-sm">
+                    Barcha mahsulotlar o'zimga tegishli. Yoqqan buyumni tanlang, narxini kelishamiz yoki Telegram orqali bog'laning.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button onclick="openItemModal()" class="bg-white text-uzum hover:bg-uzum-yellow hover:text-uzum-text font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm">
+                    + Yangi narsa qo'shish
+                </button>
+                <a id="heroCallBtn" href="tel:+998901234567" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all">
+                    Qo'ng'iroq qilish
+                </a>
+            </div>
+        </section>
+
+        <!-- Products Grid Header & Controls -->
+        <section>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <h2 id="sectionHeading" class="text-lg sm:text-xl font-extrabold text-uzum-text">Sotuvdagi buyumlar</h2>
+                    <span id="itemsCountBadge" class="bg-uzum-grayBg text-uzum-subtext text-xs font-bold px-2.5 py-1 rounded-full">0 ta</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label class="inline-flex items-center gap-1.5 text-xs text-uzum-subtext cursor-pointer select-none bg-uzum-grayBg px-3 py-2 rounded-xl">
+                        <input type="checkbox" id="hideSoldCheckbox" onchange="renderItems()" class="accent-[#7000FF] rounded">
+                        <span>Sotilganlarni yashirish</span>
+                    </label>
+                    <select id="sortSelect" onchange="renderItems()" class="bg-uzum-grayBg text-uzum-text text-xs sm:text-sm font-medium px-3 py-2 rounded-xl outline-none cursor-pointer">
+                        <option value="newest">Yangi qo'shilganlar</option>
+                        <option value="price_asc">Arzonroq</option>
+                        <option value="price_desc">Qimmatroq</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Items Grid -->
+            <div id="itemsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                <!-- Cards injected via JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-16 px-4 text-center bg-uzum-grayBg/60 rounded-3xl border border-dashed border-gray-300">
+                <div class="w-16 h-16 bg-white rounded-2xl shadow-xs flex items-center justify-center mx-auto mb-3 text-3xl">
+                    📦
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-uzum-text mb-1">Hozircha buyumlar yo'q</h3>
+                <p class="text-xs sm:text-sm text-uzum-subtext max-w-md mx-auto mb-5">
+                    O'zingiz sotmoqchi bo'lgan telefon, kiyim, kitob yoki uy jihozlarining rasmi va narxini joylang.
+                </p>
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button onclick="openItemModal()" class="bg-uzum hover:bg-uzum-hover text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition-colors">
+                        + Birinchi buyumni qo'shish
+                    </button>
+                    <button onclick="restoreSampleItems()" class="bg-white hover:bg-gray-50 border border-gray-200 text-uzum-text font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
+                        Namuna buyumlarni yuklash
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clean Minimal Footer -->
+    <footer class="border-t border-gray-100 mt-14 py-6 bg-uzum-grayBg/50">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-uzum-subtext">
+            <div>
+                <span id="footerStoreName" class="font-bold text-uzum-text">Mening Do'konim</span> — Shaxsiy buyumlar savdo sahifasi
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSellerMode()" class="hover:text-uzum font-medium">Sotuvchi rejimi</button>
+                <button onclick="openItemModal()" class="hover:text-uzum font-medium">+ Buyum qo'shish</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================== -->
+    <!-- MODAL 1: ADD / EDIT PERSONAL ITEM                   -->
+    <!-- =================================================== -->
+    <div id="itemModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl animate-fade-in my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <div>
+                    <h3 id="itemModalTitle" class="text-lg font-extrabold text-uzum-text">Yangi narsa qo'shish</h3>
+                    <p class="text-xs text-uzum-subtext">Buyumingiz rasmi va narxini kiriting</p>
+                </div>
+                <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-uzum-grayBg hover:bg-gray-200 flex items-center justify-center text-uzum-subtext font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <form id="itemForm" onsubmit="saveItem(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="editItemId" value="">
+
+                <!-- Photo Upload (Device File OR URL) -->
+                <div>
+                    <label class="block text-xs font-bold text-uzum-text mb-1.5">Buyum rasmi *</label>
+                    <div class="flex gap-2 mb-2">
+                        <button type="button" id="imgTabFile" onclick="switchImgInput('file')" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-uzum text-white transition-colors">
+                            📷 Telefondan / Kompyuterdan
+                        </button>
+                        <button type="button" id="imgTabUrl" onclick="switchImgInput('url')" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-uzum-grayBg text-uzum-text hover:bg-gray-200 transition-colors">
+                            🔗 Rasm havolasi (URL)
+                        </button>
+                    </div>
+
+                    <!-- File Upload Box -->
+                    <div id="fileInputWrap">
+                        <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 hover:border-uzum rounded-2xl cursor-pointer bg-uzum-grayBg/50 hover:bg-uzum-light/20 transition-all">
+                            <span class="text-2xl mb-1">🖼️</span>
+                            <span class="text-xs font-bold text-uzum-text">Rasm tanlash uchun bosing</span>
+                            <span class="text-[11px] text-uzum-subtext">Avtomatik siqiladi va xotirada saqlanadi</span>
+                            <input type="file" id="itemFileInput" accept="image/*" onchange="handleFileUpload(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- URL Input Box -->
+                    <div id="urlInputWrap" class="hidden">
+                        <input type="url" id="itemUrlInput" oninput="handleUrlUpload(this.value)" placeholder="https://example.com/rasm.jpg" class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none">
+                    </div>
+
+                    <!-- Preview -->
+                    <div id="imgPreviewBox" class="hidden mt-2.5 flex items-center gap-3 p-2.5 rounded-xl border border-gray-200 bg-uzum-grayBg/30">
+                        <img id="imgPreview" src="" alt="Preview" class="w-16 h-16 rounded-lg object-cover bg-white">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-bold text-uzum-text">Rasm yuklandi</p>
+                            <p class="text-[11px] text-emerald-600">Kartochkada ko'rinishga tayyor</p>
+                        </div>
+                        <button type="button" onclick="clearImgPreview()" class="text-xs text-rose-500 font-semibold hover:underline px-2">O'chirish</button>
+                    </div>
+                </div>
+
+                <!-- Item Name -->
+                <div>
+                    <label class="block text-xs font-bold text-uzum-text mb-1">Nima sotyapsiz? (Nomi) *</label>
+                    <input type="text" id="itemName" required placeholder="Masalan: iPhone 13 Pro 128GB, ideal holatda" class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none">
+                </div>
+
+                <!-- Category & Condition -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Kategoriya *</label>
+                        <select id="itemCategory" required class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none">
+                            <option value="Elektronika">📱 Elektronika</option>
+                            <option value="Kiyim-kechak">👕 Kiyim-kechak</option>
+                            <option value="Uy-ro'zg'or">🏠 Uy-ro'zg'or</option>
+                            <option value="Kitoblar">📚 Kitoblar</option>
+                            <option value="Boshqa">📦 Boshqa</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Holati *</label>
+                        <select id="itemCondition" required class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none">
+                            <option value="Yangi">✨ Yangi (ishlatilmagan)</option>
+                            <option value="Ishlatilgan / Ideal">👌 Ishlatilgan / Ideal</option>
+                            <option value="Ishlatilgan">👍 Ishlatilgan (yaxshi)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Price & Old Price -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Sotish narxi (so'mda) *</label>
+                        <input type="number" id="itemPrice" required min="1000" step="500" oninput="updateMonthlyHint()" placeholder="Masalan: 4500000" class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-uzum-text mb-1">Eski narxi (ixtiyoriy)</label>
+                        <input type="number" id="itemOldPrice" min="1000" step="500" placeholder="Masalan: 5200000" class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none">
+                    </div>
+                </div>
+
+                <!-- Monthly Reference Hint -->
+                <div class="bg-uzum-grayBg px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs">
+                    <span class="text-uzum-subtext">12 oylik bo'lib to'lash ko'rsatkichi:</span>
+                    <span id="monthlyHintBadge" class="bg-uzum-yellowBadge text-uzum-text font-extrabold px-2.5 py-0.5 rounded-md">0 so'm/oyiga</span>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-xs font-bold text-uzum-text mb-1">Qo'shimcha ma'lumot (tavsif)</label>
+                    <textarea id="itemDesc" rows="3" placeholder="Holati, komplektatsiyasi (karobka, dokument), qayerda ko'rish mumkinligi haqida yozing..." class="w-full px-3.5 py-2.5 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-sm outline-none resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="button" onclick="closeItemModal()" class="flex-1 py-3 rounded-xl bg-uzum-grayBg hover:bg-gray-200 text-uzum-text font-semibold text-sm transition-colors">
+                        Bekor qilish
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-uzum hover:bg-uzum-hover text-white font-bold text-sm shadow-md shadow-uzum/25 transition-all">
+                        E'lonni joylash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- MODAL 2: ITEM DETAIL, CONTACT & QUICK ORDER         -->
+    <!-- =================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-fade-in my-auto relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeDetailModal()" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-gray-100 shadow-md flex items-center justify-center text-uzum-text font-bold">
+                ✕
+            </button>
+            <div id="detailContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =================================================== -->
+    <!-- JAVASCRIPT LOGIC                                    -->
+    <!-- =================================================== -->
+    <script>
+        // Default Store Settings
+        const DEFAULT_SETTINGS = {
+            storeName: "Mening Do'konim",
+            storeSubtitle: "Shaxsiy buyumlar savdosi",
+            phone: "+998 90 123 45 67",
+            telegram: "username"
+        };
+
+        // 3 Starter Personal Items (Easily deletable or replaceable)
+        const STARTER_ITEMS = [
+            {
+                id: 'item-1',
+                name: 'Smartfon iPhone 14 Pro 256GB Space Black (Ideal holatda)',
+                category: 'Elektronika',
+                condition: 'Ishlatilgan / Ideal',
+                price: 8900000,
+                oldPrice: 10200000,
+                sold: false,
+                image: 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=600&q=80',
+                description: 'O\'zim ishlatgan telefonim. Batareya holati 89%, hech qayeri ochilmagan va ta\'mirlanmagan. Karobka, original kabel va 2 ta chexol qo\'shib beriladi.'
+            },
+            {
+                id: 'item-2',
+                name: 'Erkaklar krossovkasi Nike Air Force 1 (42-o\'lcham, yangi)',
+                category: 'Kiyim-kechak',
+                condition: 'Yangi',
+                price: 550000,
+                oldPrice: 720000,
+                sold: false,
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+                description: 'Razmeri kichik kelgani uchun sotyapman. Umuman kiyilmagan, o\'z qutisida turibdi. Juda yengil va qulay.'
+            },
+            {
+                id: 'item-3',
+                name: '«Atom odatlar» — Jeyms Klir (Qattiq muqova, o\'zbek tilida)',
+                category: 'Kitoblar',
+                condition: 'Ishlatilgan / Ideal',
+                price: 55000,
+                oldPrice: 75000,
+                sold: false,
+                image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80',
+                description: 'Bir marta o\'qib chiqilgan, sahifalari top-toza, chizilmagan. Shaxsiy kutubxonamdan sotuvga qo\'ydim.'
+            }
+        ];
+
+        // State Variables
+        let items = [];
+        let orders = [];
+        let settings = { ...DEFAULT_SETTINGS };
+        let currentCategory = 'Barchasi';
+        let searchQuery = '';
+        let sellerMode = false;
+        let currentCompressedImg = '';
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            applyStoreSettingsUI();
+            renderItems();
+            renderOrders();
+        });
+
+        function loadAppState() {
+            try {
+                const savedItems = localStorage.getItem('personal_store_items');
+                if (savedItems !== null) {
+                    items = JSON.parse(savedItems);
+                } else {
+                    items = [...STARTER_ITEMS];
+                    saveItems();
+                }
+
+                const savedSettings = localStorage.getItem('personal_store_settings');
+                if (savedSettings) {
+                    settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+                }
+
+                const savedOrders = localStorage.getItem('personal_store_orders');
+                if (savedOrders) {
+                    orders = JSON.parse(savedOrders);
+                }
+            } catch (e) {
+                console.error('Storage yuklashda xatolik:', e);
+                items = [...STARTER_ITEMS];
+            }
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem('personal_store_items', JSON.stringify(items));
+            } catch (e) {
+                showToast('Brauzer xotirasi to\'ldi! JSON eksport qilib, eski rasmlarni o\'chiring.', 'error');
+            }
+        }
+
+        function saveOrders() {
+            localStorage.setItem('personal_store_orders', JSON.stringify(orders));
+        }
+
+        // Formatting Helpers
+        function formatSom(num) {
+            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so\'m';
+        }
+
+        function formatMonthly(price) {
+            const monthly = Math.ceil(price / 12 / 100) * 100;
+            return monthly.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so\'m/oyiga';
+        }
+
+        // Apply Store Settings to Header & Links
+        function applyStoreSettingsUI() {
+            document.title = `${settings.storeName} — ${settings.storeSubtitle}`;
+            document.getElementById('headerStoreName').textContent = settings.storeName;
+            document.getElementById('headerStoreSubtitle').textContent = settings.storeSubtitle;
+            document.getElementById('footerStoreName').textContent = settings.storeName;
+            document.getElementById('storeLogoLetter').textContent = (settings.storeName.trim()[0] || 'M').toUpperCase();
+
+            const cleanPhone = settings.phone.replace(/\s+/g, '');
+            document.getElementById('topPhoneText').textContent = settings.phone;
+            document.getElementById('topPhoneLink').href = `tel:${cleanPhone}`;
+            document.getElementById('heroCallBtn').href = `tel:${cleanPhone}`;
+
+            const cleanTg = settings.telegram.replace('@', '').trim() || 'username';
+            document.getElementById('topTgLink').href = `https://t.me/${cleanTg}`;
+            document.getElementById('headerTgBtn').href = `https://t.me/${cleanTg}`;
+
+            // Fill settings inputs
+            document.getElementById('setStoreName').value = settings.storeName;
+            document.getElementById('setStoreSubtitle').value = settings.storeSubtitle;
+            document.getElementById('setStorePhone').value = settings.phone;
+            document.getElementById('setStoreTelegram').value = cleanTg;
+        }
+
+        function saveStoreSettings(event) {
+            event.preventDefault();
+            settings.storeName = document.getElementById('setStoreName').value.trim() || "Mening Do'konim";
+            settings.storeSubtitle = document.getElementById('setStoreSubtitle').value.trim() || "Shaxsiy buyumlar savdosi";
+            settings.phone = document.getElementById('setStorePhone').value.trim() || "+998 90 123 45 67";
+            settings.telegram = document.getElementById('setStoreTelegram').value.replace('@', '').trim() || "username";
+
+            localStorage.setItem('personal_store_settings', JSON.stringify(settings));
+            applyStoreSettingsUI();
+            showToast('Do\'kon sozlamalari saqlandi! ✅');
+        }
+
+        // Render Product Cards
+        function renderItems() {
+            const grid = document.getElementById('itemsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countBadge = document.getElementById('itemsCountBadge');
+            const hideSold = document.getElementById('hideSoldCheckbox').checked;
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = items.filter(item => {
+                const matchCat = currentCategory === 'Barchasi' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase()));
+                const matchSold = !hideSold || !item.sold;
+                return matchCat && matchSearch && matchSold;
+            });
+
+            if (sortBy === 'price_asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price_desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            countBadge.textContent = `${filtered.length} ta`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const discount = (item.oldPrice && item.oldPrice > item.price)
+                    ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100)
+                    : 0;
+                const isNew = item.condition === 'Yangi';
+
+                return `
+                <article class="group bg-white rounded-2xl overflow-hidden flex flex-col justify-between border border-gray-100 hover:shadow-xl hover:shadow-gray-200/70 transition-all duration-300 relative ${item.sold ? 'opacity-80' : ''}">
+                    <!-- Image Box -->
+                    <div onclick="openDetailModal('${item.id}')" class="relative aspect-[4/5] bg-uzum-grayBg overflow-hidden cursor-pointer">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            onerror="this.src='https://placehold.co/400x500/F4F5F5/7000FF?text=Rasm+yoq'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${item.sold ? 'grayscale' : ''}"
+                        >
+
+                        <!-- Sold Overlay Banner -->
+                        ${item.sold ? `
+                            <div class="absolute inset-0 bg-black/45 flex items-center justify-center">
+                                <span class="bg-rose-600 text-white font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-xl tracking-wider uppercase shadow-lg -rotate-6">
+                                    SOTILDI
+                                </span>
+                            </div>
+                        ` : ''}
+
+                        <!-- Condition & Discount Badges -->
+                        <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
+                            <span class="${isNew ? 'bg-uzum text-white' : 'bg-white/95 text-uzum-text'} text-[10px] font-bold px-2 py-0.5 rounded-md shadow-2xs">
+                                ${item.condition}
+                            </span>
+                            ${discount > 0 && !item.sold ? `
+                                <span class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-2xs">
+                                    -${discount}%
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Seller Controls (Visible when Seller Mode is active) -->
+                        ${sellerMode ? `
+                            <div onclick="event.stopPropagation()" class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 z-10">
+                                <button onclick="toggleSoldStatus('${item.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold shadow-md ${item.sold ? 'bg-emerald-500 text-white' : 'bg-white/95 text-uzum-text hover:bg-uzum-yellow'}">
+                                    ${item.sold ? '↩️ Qaytarish' : '✓ Sotildi'}
+                                </button>
+                                <div class="flex gap-1">
+                                    <button onclick="openEditItemModal('${item.id}')" title="Tahrirlash" class="w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-500 text-uzum-text font-bold text-xs flex items-center justify-center shadow-md">
+                                        ✎
+                                    </button>
+                                    <button onclick="deleteItem('${item.id}')" title="O'chirish" class="w-7 h-7 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center shadow-md">
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[10px] font-semibold text-uzum-subtext mb-1">${item.category}</div>
+                            <h3 onclick="openDetailModal('${item.id}')" class="text-xs sm:text-sm font-semibold text-uzum-text line-clamp-2 hover:text-uzum cursor-pointer leading-snug mb-2">
+                                ${item.name}
+                            </h3>
+
+                            <!-- Uzum-style Yellow Monthly Split Badge -->
+                            <div class="mb-2.5">
+                                <span class="inline-block bg-uzum-yellowBadge text-uzum-text text-[11px] font-bold px-2 py-0.5 rounded-md">
+                                    ${formatMonthly(item.price)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Price & Action Button -->
+                        <div class="pt-1 border-t border-gray-50">
+                            <div class="mb-2.5">
+                                ${item.oldPrice && item.oldPrice > item.price ? `
+                                    <div class="text-[11px] text-uzum-subtext line-through">${formatSom(item.oldPrice)}</div>
+                                ` : '<div class="h-3.5"></div>'}
+                                <div class="text-sm sm:text-base font-extrabold text-uzum-text">
+                                    ${formatSom(item.price)}
+                                </div>
+                            </div>
+
+                            <button 
+                                onclick="openDetailModal('${item.id}')" 
+                                class="w-full py-2 px-3 rounded-xl text-xs font-bold transition-all ${item.sold 
+                                    ? 'bg-uzum-grayBg text-uzum-subtext cursor-default' 
+                                    : 'bg-uzum-light hover:bg-uzum text-uzum hover:text-white'}"
+                            >
+                                ${item.sold ? 'Sotib bo\'lingan' : 'Sotib olish / Bog\'lanish'}
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Category & Search Filters
+        function selectCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-uzum text-white';
+                } else {
+                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-uzum-text hover:bg-uzum-grayBg';
+                }
+            });
+            renderItems();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+            renderItems();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch('');
+        }
+
+        function resetFilters() {
+            clearSearch();
+            selectCategory('Barchasi');
+        }
+
+        // Seller Mode Controls
+        function toggleSellerMode() {
+            sellerMode = !sellerMode;
+            const dash = document.getElementById('sellerDashboard');
+            const btn = document.getElementById('sellerModeBtn');
+
+            if (sellerMode) {
+                dash.classList.remove('hidden');
+                btn.classList.add('bg-uzum-light', 'border-uzum', 'text-uzum');
+            } else {
+                dash.classList.add('hidden');
+                btn.classList.remove('bg-uzum-light', 'border-uzum', 'text-uzum');
+            }
+            renderItems();
+        }
+
+        function switchSellerTab(tab) {
+            document.getElementById('sellerSubItems').classList.toggle('hidden', tab !== 'items');
+            document.getElementById('sellerSubOrders').classList.toggle('hidden', tab !== 'orders');
+            document.getElementById('sellerSubSettings').classList.toggle('hidden', tab !== 'settings');
+
+            const activeCls = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-uzum text-white transition-colors';
+            const inactiveCls = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-uzum-text hover:bg-gray-100 border border-gray-200 transition-colors';
+
+            document.getElementById('sTabItems').className = tab === 'items' ? activeCls : inactiveCls;
+            document.getElementById('sTabOrders').className = (tab === 'orders' ? activeCls : inactiveCls) + ' flex items-center gap-1.5';
+            document.getElementById('sTabSettings').className = tab === 'settings' ? activeCls : inactiveCls;
+        }
+
+        // Add / Edit Item Modal Logic
+        function openItemModal() {
+            document.getElementById('editItemId').value = '';
+            document.getElementById('itemModalTitle').textContent = 'Yangi narsa qo\'shish';
+            document.getElementById('itemForm').reset();
+            clearImgPreview();
+            updateMonthlyHint();
+            switchImgInput('file');
+            document.getElementById('itemModal').classList.remove('hidden');
+        }
+
+        function openEditItemModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('editItemId').value = item.id;
+            document.getElementById('itemModalTitle').textContent = 'Buyumni tahrirlash';
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemCategory').value = item.category;
+            document.getElementById('itemCondition').value = item.condition;
+            document.getElementById('itemPrice').value = item.price;
+            document.getElementById('itemOldPrice').value = item.oldPrice || '';
+            document.getElementById('itemDesc').value = item.description || '';
+
+            currentCompressedImg = item.image;
+            showImgPreview(item.image);
+            if (item.image.startsWith('http')) {
+                switchImgInput('url');
+                document.getElementById('itemUrlInput').value = item.image;
+            } else {
+                switchImgInput('file');
+            }
+
+            updateMonthlyHint();
+            document.getElementById('itemModal').classList.remove('hidden');
+        }
+
+        function closeItemModal() {
+            document.getElementById('itemModal').classList.add('hidden');
+        }
+
+        function updateMonthlyHint() {
+            const val = parseFloat(document.getElementById('itemPrice').value) || 0;
+            document.getElementById('monthlyHintBadge').textContent = formatMonthly(val);
+        }
+
+        function switchImgInput(mode) {
+            const fBtn = document.getElementById('imgTabFile');
+            const uBtn = document.getElementById('imgTabUrl');
+            const fWrap = document.getElementById('fileInputWrap');
+            const uWrap = document.getElementById('urlInputWrap');
+
+            if (mode === 'file') {
+                fBtn.className = 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-uzum text-white transition-colors';
+                uBtn.className = 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-uzum-grayBg text-uzum-text hover:bg-gray-200 transition-colors';
+                fWrap.classList.remove('hidden');
+                uWrap.classList.add('hidden');
+            } else {
+                uBtn.className = 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-uzum text-white transition-colors';
+                fBtn.className = 'flex-1 py-1.5 text-xs font-semibold rounded-lg bg-uzum-grayBg text-uzum-text hover:bg-gray-200 transition-colors';
+                uWrap.classList.remove('hidden');
+                fWrap.classList.add('hidden');
+            }
+        }
+
+        // Compress device image via Canvas to save localStorage space
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_DIM = 650;
+                    let w = img.width;
+                    let h = img.height;
+
+                    if (w > MAX_DIM || h > MAX_DIM) {
+                        if (w > h) {
+                            h = Math.round((h * MAX_DIM) / w);
+                            w = MAX_DIM;
+                        } else {
+                            w = Math.round((w * MAX_DIM) / h);
+                            h = MAX_DIM;
+                        }
+                    }
+
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    currentCompressedImg = canvas.toDataURL('image/jpeg', 0.78);
+                    showImgPreview(currentCompressedImg);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleUrlUpload(val) {
+            const trimmed = val.trim();
+            if (trimmed) {
+                currentCompressedImg = trimmed;
+                showImgPreview(trimmed);
+            } else {
+                clearImgPreview();
+            }
+        }
+
+        function showImgPreview(src) {
+            document.getElementById('imgPreview').src = src;
+            document.getElementById('imgPreviewBox').classList.remove('hidden');
+        }
+
+        function clearImgPreview() {
+            currentCompressedImg = '';
+            document.getElementById('itemFileInput').value = '';
+            document.getElementById('itemUrlInput').value = '';
+            document.getElementById('imgPreviewBox').classList.add('hidden');
+        }
+
+        function saveItem(event) {
+            event.preventDefault();
+
+            const editId = document.getElementById('editItemId').value;
+            const name = document.getElementById('itemName').value.trim();
+            const category = document.getElementById('itemCategory').value;
+            const condition = document.getElementById('itemCondition').value;
+            const price = parseInt(document.getElementById('itemPrice').value, 10);
+            const oldPriceRaw = document.getElementById('itemOldPrice').value;
+            const oldPrice = oldPriceRaw ? parseInt(oldPriceRaw, 10) : null;
+            const description = document.getElementById('itemDesc').value.trim();
+
+            const image = currentCompressedImg || 'https://placehold.co/500x600/F4F5F5/7000FF?text=Rasm+yuklanmagan';
+
+            if (editId) {
+                const idx = items.findIndex(i => i.id === editId);
+                if (idx !== -1) {
+                    items[idx] = {
+                        ...items[idx],
+                        name,
+                        category,
+                        condition,
+                        price,
+                        oldPrice,
+                        image,
+                        description
+                    };
+                    showToast('Buyum ma\'lumotlari yangilandi! ✅');
+                }
+            } else {
+                items.unshift({
+                    id: 'item-' + Date.now(),
+                    name,
+                    category,
+                    condition,
+                    price,
+                    oldPrice,
+                    sold: false,
+                    image,
+                    description
+                });
+                showToast('Buyum vitrinaga qo\'shildi! 🎉');
+            }
+
+            saveItems();
+            closeItemModal();
+            renderItems();
+        }
+
+        function toggleSoldStatus(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            item.sold = !item.sold;
+            saveItems();
+            renderItems();
+            showToast(item.sold ? 'Buyum «Sotildi» deb belgilandi' : 'Buyum yana sotuvga qaytarildi');
+        }
+
+        function deleteItem(id) {
+            items = items.filter(i => i.id !== id);
+            saveItems();
+            renderItems();
+            showToast('Buyum o\'chirildi');
+        }
+
+        function clearAllItems() {
+            items = [];
+            saveItems();
+            renderItems();
+            showToast('Barcha buyumlar tozalandi');
+        }
+
+        function restoreSampleItems() {
+            items = [...STARTER_ITEMS];
+            saveItems();
+            renderItems();
+            showToast('Namuna buyumlar yuklandi');
+        }
+
+        // Detail Modal + Direct Telegram/Phone Contact + Quick Order Form
+        function openDetailModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            const cleanTg = settings.telegram.replace('@', '').trim() || 'username';
+            const cleanPhone = settings.phone.replace(/\s+/g, '');
+            const tgText = encodeURIComponent(`Assalomu alaykum! "${settings.storeName}" sahifasidagi "${item.name}" (${formatSom(item.price)}) buyumini sotib olmoqchi edim.`);
+            const tgUrl = `https://t.me/${cleanTg}?text=${tgText}`;
+
+            document.getElementById('detailContent').innerHTML = `
+                <div class="bg-uzum-grayBg aspect-square md:aspect-auto flex items-center justify-center relative overflow-hidden">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/500x600/F4F5F5/7000FF?text=Rasm'" class="w-full h-full object-cover ${item.sold ? 'grayscale' : ''}">
+                    ${item.sold ? `
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+                            <span class="bg-rose-600 text-white font-extrabold px-5 py-2 rounded-xl text-base uppercase tracking-wider">SOTILDI</span>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="bg-uzum-light text-uzum text-[11px] font-bold px-2.5 py-0.5 rounded-md">${item.category}</span>
+                            <span class="bg-uzum-grayBg text-uzum-text text-[11px] font-bold px-2.5 py-0.5 rounded-md">${item.condition}</span>
+                        </div>
+
+                        <h2 class="text-lg sm:text-xl font-extrabold text-uzum-text leading-snug mb-2">${item.name}</h2>
+
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                            ${item.description || 'Qo\'shimcha tavsif kiritilmagan. Batafsil ma\'lumot uchun egasi bilan bog\'laning.'}
+                        </p>
+
+                        <!-- Price Block -->
+                        <div class="bg-uzum-grayBg p-3.5 rounded-2xl mb-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs text-uzum-subtext">Narxi:</span>
+                                <span class="bg-uzum-yellowBadge text-uzum-text text-[11px] font-extrabold px-2 py-0.5 rounded-md">
+                                    ${formatMonthly(item.price)}
+                                </span>
+                            </div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-2xl font-extrabold text-uzum-text">${formatSom(item.price)}</span>
+                                ${item.oldPrice && item.oldPrice > item.price ? `
+                                    <span class="text-xs text-uzum-subtext line-through">${formatSom(item.oldPrice)}</span>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        ${!item.sold ? `
+                            <!-- Direct Seller Contact Buttons -->
+                            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                                <a href="${tgUrl}" target="_blank" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs">
+                                    <span>Telegramdan yozish</span>
+                                </a>
+                                <a href="tel:${cleanPhone}" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs">
+                                    <span>Qo'ng'iroq qilish</span>
+                                </a>
+                            </div>
+
+                            <!-- Quick Order Form for Buyer -->
+                            <div class="border-t border-gray-100 pt-3">
+                                <h4 class="text-xs font-extrabold text-uzum-text mb-2">Yoki tezkor buyurtma qoldiring:</h4>
+                                <form onsubmit="submitQuickOrder(event, '${item.id}')" class="space-y-2">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <input type="text" id="buyerNameInput" required placeholder="Ismingiz" class="w-full px-3 py-2 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-xs outline-none">
+                                        <input type="tel" id="buyerPhoneInput" required placeholder="+998 90 ..." class="w-full px-3 py-2 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-xs outline-none">
+                                    </div>
+                                    <input type="text" id="buyerNoteInput" placeholder="Manzil yoki izoh (ixtiyoriy)" class="w-full px-3 py-2 bg-uzum-grayBg border border-transparent focus:border-uzum focus:bg-white rounded-xl text-xs outline-none">
+                                    <button type="submit" class="w-full py-2.5 rounded-xl bg-uzum hover:bg-uzum-hover text-white font-bold text-xs sm:text-sm shadow-md shadow-uzum/20 transition-all">
+                                        Buyurtma qoldirish
+                                    </button>
+                                </form>
+                            </div>
+                        ` : `
+                            <div class="p-3.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold text-center">
+                                Ushbu buyum allaqachon sotilgan.
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        // Quick Order Submission & Seller Orders List
+        function submitQuickOrder(event, itemId) {
+            event.preventDefault();
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const buyerName = document.getElementById('buyerNameInput').value.trim();
+            const buyerPhone = document.getElementById('buyerPhoneInput').value.trim();
+            const buyerNote = document.getElementById('buyerNoteInput').value.trim();
+
+            orders.unshift({
+                id: 'ord-' + Date.now(),
+                itemName: item.name,
+                itemPrice: item.price,
+                buyerName,
+                buyerPhone,
+                buyerNote,
+                date: new Date().toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+            });
+
+            saveOrders();
+            renderOrders();
+            closeDetailModal();
+            showToast('Buyurtmangiz qabul qilindi! Sotuvchi tez orada bog\'lanadi 🚀');
+        }
+
+        function renderOrders() {
+            const badge = document.getElementById('ordersBadge');
+            const tabCount = document.getElementById('sTabOrdersCount');
+            const container = document.getElementById('ordersListContainer');
+
+            tabCount.textContent = orders.length;
+            if (orders.length > 0) {
+                badge.textContent = orders.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-5 text-center text-xs text-uzum-subtext border border-gray-200">
+                        Hozircha xaridorlardan buyurtmalar kelib tushmagan.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orders.map(ord => `
+                <div class="bg-white rounded-2xl p-4 border border-gray-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-sm text-uzum-text">${ord.buyerName}</span>
+                            <a href="tel:${ord.buyerPhone.replace(/\s+/g, '')}" class="text-xs font-bold text-uzum hover:underline">${ord.buyerPhone}</a>
+                            <span class="text-[11px] text-uzum-subtext">• ${ord.date}</span>
+                        </div>
+                        <div class="text-xs text-uzum-text">
+                            Buyum: <b>${ord.itemName}</b> (${formatSom(ord.itemPrice)})
+                        </div>
+                        ${ord.buyerNote ? `<div class="text-xs text-uzum-subtext">Izoh: ${ord.buyerNote}</div>` : ''}
+                    </div>
+                    <button onclick="deleteOrder('${ord.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">
+                        O'chirish
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteOrder(id) {
+            orders = orders.filter(o => o.id !== id);
+            saveOrders();
+            renderOrders();
+            showToast('Buyurtma o\'chirildi');
+        }
+
+        // JSON Backup (Export & Import)
+        function exportDataJSON() {
+            const backup = {
+                exportedAt: new Date().toISOString(),
+                settings,
+                items,
+                orders
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mening-dokonim-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Ma\'lumotlar JSON fayl sifatida yuklab olindi! 💾');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.items)) {
+                        items = data.items;
+                        saveItems();
+                    }
+                    if (data.settings) {
+                        settings = { ...DEFAULT_SETTINGS, ...data.settings };
+                        localStorage.setItem('personal_store_settings', JSON.stringify(settings));
+                        applyStoreSettingsUI();
+                    }
+                    if (Array.isArray(data.orders)) {
+                        orders = data.orders;
+                        saveOrders();
+                    }
+                    renderItems();
+                    renderOrders();
+                    showToast('Barcha buyumlar va sozlamalar muvaffaqiyatli yuklandi! 🎉');
+                } catch (err) {
+                    showToast('Noto\'g\'ri JSON fayl tanlandi!', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Toast Notification
+        function showToast(msg, type = 'default') {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            const colorCls = type === 'error' ? 'bg-rose-600 text-white' : 'bg-uzum-text text-white';
+            el.className = `${colorCls} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in pointer-events-auto max-w-xs sm:max-w-sm`;
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-uzum-yellow shrink-0"></span><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s';
+                setTimeout(() => el.remove(), 250);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
